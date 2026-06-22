@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Discounted cash flow DCF engine</title>
+    <link rel="stylesheet" href="dcf.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="hero-copy">
+            <h1>Discounted cash flow DCF engine</h1>
+            <h2>Get your forecasted future cash flows with clarity</h2>
+        </header>
+
+        <form id="dcfForm">
+        <div>
+            <label for="mode">Cashflow input mode:</label>
+            <select id="mode" name="mode">
+                <option value="single">Single value (repeat each year)</option>
+                <option value="series">Series (one value per year, comma/space/semicolon separated)</option>
+                <option value="growing">Growing (start value + increment each year)</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="cashflows">enter your cash flows (single or series):</label>
+            <input type="text" id="cashflows" name="cashflows" placeholder="500000  or  20000,25000,30000,35000">
+        </div>
+
+        <div id="growingInputs" style="display:none;">
+            <label for="growStart">growing start value:</label>
+            <input type="text" id="growStart" name="growStart" placeholder="10000">
+            <label for="growIncrement">annual increment (same unit each year):</label>
+            <input type="text" id="growIncrement" name="growIncrement" placeholder="2000">
+        </div>
+
+        <div>
+            <label for="discountrate">enter your discount rate (%):</label>
+            <input type="text" id="discountrate" name="discountrate" placeholder="11">
+        </div>
+
+        <div>
+            <label for="numberofyears">enter your number of years:</label>
+            <input type="text" id="numberofyears" name="numberofyears" placeholder="4">
+        </div>
+
+        <div>
+            <label for="terminalvalue">enter your terminal value:</label>
+            <input type="text" id="terminalvalue" name="terminalvalue" placeholder="500000">
+        </div>
+
+        <button type="submit">Calculate DCF</button>
+    </form>
+    </main>
+
+    <script>
+    // show/hide growing inputs based on mode
+    document.addEventListener('DOMContentLoaded', function(){
+        const mode = document.getElementById('mode');
+        const growing = document.getElementById('growingInputs');
+        function update(){
+            growing.style.display = mode.value === 'growing' ? 'block' : 'none';
+        }
+        mode.addEventListener('change', update);
+        update();
+    });
+    </script>
+
+    <p>calculated cash flow is: <output id="result"></output></p>
+
+    <script src="dcf.js"></script>
+</body>
+</html>
